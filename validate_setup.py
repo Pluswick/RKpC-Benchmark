@@ -132,6 +132,14 @@ def _validate_split_set(name, data_path, split_root, expected_rows):
 
     Returns the dataset, the split checksums, and the LOTO fold summaries.
     """
+    if not Path(data_path).exists():
+        hint = (
+            " Run `python scripts/derive_ad_sensitivity.py` to rebuild it from"
+            " the deposited primary table."
+            if name == "ad_excluded"
+            else " See the Data-dependent reproduction section of README.md."
+        )
+        raise RuntimeError(f"{name} dataset is missing at {data_path}.{hint}")
     data = read_csv(data_path)
     if len(data) != expected_rows or data["Tissue"].nunique() != 11:
         raise RuntimeError(f"{name} numerical data contract failed")

@@ -11,8 +11,9 @@ sizes there. ``savefig.bbox`` is pinned to ``None`` below for the same reason --
 matplotlib's "tight" bounding box trims to the drawn content and would make the
 rendered size depend on tick-label lengths.
 
-The chemical-space panels of Figure 4 additionally require request-only
-structure-level inputs and cannot be regenerated from public data alone.
+The chemical-space panels of Figure 4 additionally require the authorised PT/RR
+matched-panel reconstruction, which determines panel membership, and cannot be
+regenerated from the deposited outputs alone.
 
 Run ``scripts/audit_submission_figures.py`` after this script to verify
 dimensions, resolution, colour mode, and file integrity.
@@ -573,8 +574,8 @@ def figure_4():
     with 95% intervals. Each paper panel is evaluated against its own
     experimental target, so PT and RR bars are never pooled.
 
-    The chemical-space inputs are generated from request-only structure-level
-    data and are not reproducible from the public aggregate outputs alone.
+    Panel membership is generated from the authorised PT/RR matched-panel
+    reconstruction and is not reproducible from the deposited outputs alone.
     """
     benchmark_dir = ANALYSIS / "separate_literature_benchmarks"
     benchmark = pd.read_csv(benchmark_dir / "direct_panel_metrics.csv")

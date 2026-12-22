@@ -52,7 +52,7 @@ Analyses write beside their own pipeline; the Zenodo record collects them under 
 - `injection/part1_context_effects.csv`, `injection/part1_position_effects.csv`, `injection/loto_inference.csv`
 - `injection/deep_dive/primary_performance_summary.csv`, `injection/deep_dive/loto_context_extrapolation.csv`
 - `injection/separate_literature_benchmarks/direct_panel_metrics.csv`
-- `injection/separate_literature_benchmarks/chemical_space/chemical_space_compounds.csv` and `chemical_space_summary.json` (these require request-only structure-level inputs)
+- `injection/separate_literature_benchmarks/chemical_space/chemical_space_compounds.csv` and `chemical_space_summary.json` (these require the authorised PT/RR matched-panel reconstruction)
 - `additional_context/all_additional_job_metrics.csv`, `additional_context/loto_raw_inference.csv`, `additional_context/loto_preprocessing_comparison.csv`
 
 ## Frozen-configuration path strings

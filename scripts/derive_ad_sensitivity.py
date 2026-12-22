@@ -15,12 +15,8 @@ import csv
 import sys
 from pathlib import Path
 
-# Launched as ``python scripts/derive_ad_sensitivity.py``, Python puts this
-# script's own directory on the import path rather than the repository root, so
-# the repository packages are added explicitly. Sibling scripts resolve the root
-# the same way; the input and output locations themselves stay in
-# ``rat_kp_core/paths.py`` rather than being restated here.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from rat_kp_core.data import sha256_file  # noqa: E402
 from rat_kp_core.paths import AD_SENSITIVITY_DATA_PATH, LONG_DATA_PATH  # noqa: E402
